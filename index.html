@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مجرة</title>
-<meta name="description" content="مجرة — أهدافك ومهامك في مكان واحد.">
+<title>مسار</title>
+<meta name="description" content="مسار — أهدافك ومهامك في مكان واحد.">
 <meta name="theme-color" content="#F7F9F9">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مسار">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
@@ -332,6 +333,74 @@ a{color:var(--mint-700)}
   opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:20;max-width:80vw;text-align:center}
 .toast.is-on{opacity:1;transform:translateX(-50%) translateY(0)}
 [hidden]{display:none !important}
+
+/* ===== الأهداف ككروت + التقدّم بضغطة + خلصت ===== */
+.gsum{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(160deg,#EAF8F6,#F7FBFB);
+  border:1px solid var(--mint-200);border-radius:16px;padding:12px 14px;margin:10px 0 4px}
+.gsum b{font-size:13px;font-weight:700}
+.gsum p{font-size:10.5px;color:var(--muted);margin-top:3px}
+.done-link{border:0;background:transparent;color:var(--mint-700);font-family:inherit;font-size:11px;font-weight:700}
+.grp{display:flex;align-items:center;gap:7px;margin:14px 0 8px}
+.grp i{width:7px;height:7px;border-radius:50%;flex:none}
+.grp h2{font-size:12.5px;font-weight:700}
+.grp s{flex:1;height:1px;background:var(--hair);text-decoration:none}
+.grp b{font-size:10px;color:var(--faint);font-weight:500}
+.gcard{position:relative;background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:12px;margin-bottom:9px}
+.gcard.open{border-color:var(--mint-200)}
+.card-top{display:flex;align-items:center;gap:11px}
+.ring{position:relative;flex:none}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.card-txt{flex:1;min-width:0}
+.card-txt h3{font-size:12.5px;font-weight:700;line-height:1.35}
+.card-txt .next{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.5}
+.card-txt .next em{font-style:normal;color:var(--mint-700);font-weight:700}
+.card-meta{display:flex;gap:8px;flex-wrap:wrap;font-size:9px;color:var(--faint);margin-top:4px}
+.quick{width:100%;margin-top:9px;border:0;border-radius:11px;padding:8px;font-family:inherit;
+  font-size:11.5px;font-weight:700;cursor:pointer}
+.gmore{width:100%;display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;
+  color:var(--faint);font-family:inherit;font-size:9.5px;padding:7px 0 0}
+.gkids{border-top:1px dashed var(--hair);margin-top:7px;padding-top:3px}
+.kid{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;font-family:inherit;
+  text-align:right;padding:7px 0;border-bottom:1px solid #F3F7F7}
+.kid:last-child{border-bottom:0}
+.kdot{width:5px;height:5px;border-radius:50%;flex:none}
+.kid .kt{flex:1;min-width:0}
+.kid .kt h4{font-size:11px;font-weight:700}
+.kid .kt p{font-size:9px;color:var(--faint);margin-top:2px}
+.kid .kpct{font-size:10.5px;font-weight:700;color:var(--mint-700)}
+.kid.done .kt h4{text-decoration:line-through;color:var(--muted)}
+.mini-btn{width:100%;margin-top:7px;border:1px dashed var(--mint-200);background:var(--mint-100);
+  color:var(--mint-700);border-radius:10px;padding:7px;font-family:inherit;font-size:10px;font-weight:700}
+/* خلصت */
+.dsum{display:flex;gap:9px;margin:10px 0 4px}
+.dsum div{flex:1;background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:10px 12px}
+.dsum b{font-size:19px;font-weight:700;color:var(--mint-700)}
+.dsum p{font-size:9.5px;color:var(--muted);margin-top:2px}
+.monthlbl{font-size:10.5px;color:var(--faint);font-weight:700;margin:12px 0 7px}
+.done-row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--hair);
+  border-radius:14px;padding:10px 11px;margin-bottom:8px}
+.done-row .ck{width:24px;height:24px;border-radius:50%;background:var(--mint-100);color:var(--mint-700);
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+.done-row .dt{flex:1;min-width:0}
+.done-row h4{font-size:11.5px;font-weight:700}
+.done-row p{font-size:9px;color:var(--faint);margin-top:2px}
+.done-row .restore{font-family:inherit;font-size:9.5px;font-weight:700;color:var(--mint-700);
+  background:var(--mint-100);border:0;border-radius:9px;padding:6px 9px}
+/* لوحة المبلغ */
+.pad-sub{font-size:10px;color:var(--muted);text-align:center;margin-top:2px}
+.pad-amount{font-size:34px;font-weight:700;text-align:center;color:var(--mint-700);margin:6px 0 10px}
+.pad-chips{display:flex;gap:8px;margin-bottom:10px}
+.pad-chip{flex:1;border:1px solid var(--mint-200);background:var(--mint-100);color:var(--mint-700);
+  font-family:inherit;font-size:12px;font-weight:700;border-radius:11px;padding:10px}
+.pad-input{width:100%;border:1px solid var(--hair);background:var(--surface-3);border-radius:11px;
+  padding:11px;font-family:inherit;font-size:14px;text-align:center;color:var(--ink);margin-bottom:10px}
+/* توست بزرار */
+.toast{display:flex;align-items:center;gap:10px}
+.toast-act{border:0;background:transparent;color:#fff;font-family:inherit;font-size:11px;font-weight:700;
+  text-decoration:underline;padding:0}
+.hdr-row{display:flex;align-items:center;gap:8px}
+.icon-btn.back{font-size:18px;line-height:1}
+.prog-actions{margin-top:9px}
 
 
 </style>
@@ -786,11 +855,25 @@ function shortTitle(node, max = 26) {
   return t.length > max ? `${t.slice(0, max - 1)}…` : t;
 }
 
+/** الخطوة الجاية جوه هدف: أول ابن مش خلص. */
+function nextStepTitle(node, store) {
+  if (!store) return null;
+  const kids = store.childrenOf(node.id).filter((k) => k.type !== 'note');
+  const open = kids.filter((k) => progressOf(k, store.kids) < 100);
+  if (open.length) return open[0];
+  for (const kid of kids) {
+    const deeper = store.childrenOf(kid.id).filter((k) => k.type !== 'note');
+    const d = deeper.find((k) => progressOf(k, store.kids) < 100);
+    if (d) return d;
+  }
+  return null;
+}
+
 function childTypeFor(node) {
   return childTypeOf(node.type) || (node.type === 'task' ? null : 'task');
 }
 
-return { newNode, defaultModeFor, normalize, childrenMap, byOrder, progressOf, statusFor, dayKey, addDays, effectiveDay, tasksForDay, overdueTasks, pickCircles, shortTitle, childTypeFor, kidsOf, isDone, todayKey };
+return { newNode, defaultModeFor, normalize, childrenMap, byOrder, progressOf, statusFor, dayKey, addDays, effectiveDay, tasksForDay, overdueTasks, pickCircles, shortTitle, nextStepTitle, childTypeFor, kidsOf, isDone, todayKey };
 });
 __def('db', function(){
 const { nowISO } = __req('util');
@@ -990,7 +1073,7 @@ return { openDb, dbBulkPut, dbClear, DB_NAME, DB_VERSION, NODES, LEGACY, dbAll, 
 __def('store', function(){
 const { dbAll, dbPut, dbBulkPut, dbClear, NODES, openDb } = __req('db');
 const { newNode, normalize, childrenMap, progressOf, statusFor, effectiveDay, todayKey } = __req('model');
-const { nowISO } = __req('util');
+const { nowISO, clamp } = __req('util');
 // data/store.js — المكان الوحيد اللي التطبيق بيقرأ ويكتب منه.
 // كل حاجة في الذاكرة (cache) بعد أول تحميل، والكتابة بتروح IndexedDB فورًا.
 // تبديل التخزين بعدين = كتابة ملف تاني بنفس الدوال دي.
@@ -1127,12 +1210,83 @@ class Store {
     };
   }
 
+
+  /* ===== تسجيل تقدّم بضغطة + تراجع ===== */
+
+  /** الخطوة الجاية: أول ابن لسه ما خلصش (الأقدم أول). */
+  nextStep(id) {
+    const kids = this.childrenOf(id).filter((k) => k.type !== 'note');
+    const open = kids.filter((k) => progressOf(k, this.kids) < 100);
+    const pick = open[0] || null;
+    return pick;
+  }
+
+  /** بيرجّع وصف الحركة + دالة تراجع بترجّع الحالة زي ما كانت. */
+  async logProgress(id, { amount = 0 } = {}) {
+    const node = this.get(id);
+    if (!node) return null;
+    const before = [this.get(id)];
+
+    if (node.progress_mode === 'target') {
+      const add = Number(amount) || 0;
+      if (!add) return null;
+      await this.save({ id, reached_value: (Number(node.reached_value) || 0) + add });
+      return { kind: 'amount', value: add, undo: () => this.restoreRows(before) };
+    }
+
+    if (node.progress_mode === 'children') {
+      const step = this.nextStep(id);
+      if (!step) return null;
+      before.push(this.get(step.id));
+      await this.save({
+        id: step.id,
+        progress_mode: 'manual',
+        progress_value: 100,
+        status: 'done',
+        completed_at: nowISO(),
+      });
+      return { kind: 'step', title: step.title, undo: () => this.restoreRows(before) };
+    }
+
+    const pct = clamp((Number(node.progress_value) || 0) + (Number(amount) || 10), 0, 100);
+    await this.save({ id, progress_value: pct, progress_mode: 'manual' });
+    return { kind: 'percent', value: pct, undo: () => this.restoreRows(before) };
+  }
+
+  /** رجّع صفوف زي ما كانت (للتراجع). */
+  async restoreRows(rows) {
+    for (const row of rows) {
+      if (!row) continue;
+      await dbPut(NODES, row);
+      const i = this.nodes.findIndex((n) => n.id === row.id);
+      if (i >= 0) this.nodes[i] = row; else this.nodes.push(row);
+    }
+    this.reindex();
+  }
+
+  /** حاجات خلصت: مرتّبة بالأحدث. */
+  doneList() {
+    return this.nodes
+      .filter((n) => n.type !== 'note' && !n.archived_at)
+      .filter((n) => progressOf(n, this.kids) >= 100)
+      .sort((a, b) => String(b.completed_at || b.updated_at).localeCompare(String(a.completed_at || a.updated_at)));
+  }
+
+  /** رجّع حاجة خلصت للحياة. */
+  async restore(id) {
+    const node = this.get(id);
+    if (!node) return;
+    const patch = { id, archived_at: nowISO(), status: 'active', completed_at: null };
+    if (node.progress_mode === 'manual') patch.progress_value = 0;
+    await this.save(patch);
+  }
+
   /* ===== نسخ احتياطي ===== */
 
   async exportData() {
     const rows = await dbAll(NODES);
     return {
-      app: 'magara',
+      app: 'masar',
       schema: 3,
       exported_at: nowISO(),
       count: rows.length,
@@ -1143,7 +1297,7 @@ class Store {
   /** استيراد: merge (افتراضي) أو replace. بيرجّع عدد اللي اتغيّر. */
   async importData(payload, { replace = false } = {}) {
     const rows = Array.isArray(payload?.nodes) ? payload.nodes : (Array.isArray(payload) ? payload : null);
-    if (!rows) throw new Error('الملف مش فيه بيانات مجرة');
+    if (!rows) throw new Error('الملف مش فيه بيانات مسار');
     const clean = rows
       .filter((r) => r && r.id && r.type)
       .map((r) => normalize({ ...r, updated_at: r.updated_at || nowISO() }));
@@ -1221,8 +1375,8 @@ async function seedDemo(store) {
 return { seedDemo };
 });
 __def('toast', function(){
-const { $ } = __req('util');
-// ui/toast.js — رسالة قصيرة أسفل الشاشة.
+const { $, h, clear } = __req('util');
+// ui/toast.js — رسالة قصيرة أسفل الشاشة، وبتقدر تشيل زرار «تراجع».
 
 
 
@@ -1231,13 +1385,35 @@ let timer = 0;
 function toast(message, ms = 2200) {
   const el = $('#toast');
   if (!el) return;
+  clear(el);
   el.textContent = message;
   el.classList.add('is-on');
   clearTimeout(timer);
   timer = setTimeout(() => el.classList.remove('is-on'), ms);
 }
 
-return { toast };
+/** رسالة ومعاها زرار واحد (زي «تراجع») — بتقعد 5 ثواني. */
+function toastAction(message, label, onAction, ms = 5000) {
+  const el = $('#toast');
+  if (!el) return;
+  clear(el);
+  el.append(
+    h('span', { text: message }),
+    h('button', {
+      type: 'button',
+      class: 'toast-act',
+      onclick: () => {
+        el.classList.remove('is-on');
+        clearTimeout(timer);
+        onAction();
+      },
+    }, label));
+  el.classList.add('is-on');
+  clearTimeout(timer);
+  timer = setTimeout(() => el.classList.remove('is-on'), ms);
+}
+
+return { toast, toastAction };
 });
 __def('sheet', function(){
 const { $, h, clear } = __req('util');
@@ -1331,6 +1507,62 @@ const isSheetOpen = () => open;
 
 return { initSheet, openSheet, replaceSheetContent, closeSheet, isSheetOpen };
 });
+__def('amount', function(){
+const { h, fmtNum } = __req('util');
+const { openSheet, closeSheet } = __req('sheet');
+const { toastAction } = __req('toast');
+// ui/amount.js — لوحة مبلغ صغيرة بتضيف على المنجَز (مش بتكتبه من الأول).
+
+
+
+
+
+const CHIPS = [1000, 5000, 10000];
+
+function openAmountPad(node, ctx) {
+  const { store } = ctx;
+  const fresh = store.get(node.id) || node;
+  let amount = 0;
+
+  const display = h('div', { class: 'pad-amount', text: '0' });
+  const target = h('div', { class: 'pad-sub',
+    text: `المنجَز ${fmtNum(fresh.reached_value)} من ${fmtNum(fresh.target_value)}` });
+
+  const paint = () => { display.textContent = amount ? fmtNum(amount) : '0'; };
+
+  const input = h('input', { class: 'pad-input', type: 'number', inputmode: 'numeric', placeholder: 'أو اكتب رقم',
+    oninput: (event) => { amount = Math.max(0, Number(event.target.value) || 0); display.textContent = fmtNum(amount); } });
+
+  const add = async () => {
+    if (!amount) { input.focus(); return; }
+    const result = await store.logProgress(fresh.id, { amount });
+    closeSheet();
+    if (!result) return;
+    const pct = Math.round(((Number(fresh.reached_value) + amount) / (Number(fresh.target_value) || 1)) * 100);
+    toastAction(`زوّدت ${fmtNum(amount)} — بقى ${pct}%`, 'تراجع', async () => { await result.undo(); });
+  };
+
+  const body = h('div', {},
+    h('div', { class: 'sheet-head' },
+      h('span', { class: 'chip cat', text: 'سجّل مبلغ' }),
+      h('span', { class: 'chip s-active', text: fresh.title })),
+    target,
+    display,
+    h('div', { class: 'pad-chips' }, ...CHIPS.map((value) => h('button', {
+      class: 'pad-chip', type: 'button',
+      onclick: () => { amount += value; paint(); input.value = ''; },
+    }, `+${fmtNum(value)}`))),
+    input,
+    h('div', { class: 'btn-row' },
+      h('button', { class: 'btn primary', type: 'button', onclick: add }, 'أضِف المبلغ'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => closeSheet() }, 'إلغاء')));
+
+  openSheet(body);
+  paint();
+}
+
+return { openAmountPad };
+});
 __def('detail', function(){
 const { h, formatDate, formatTime, hexAlpha, fmtNum } = __req('util');
 const { categoryOf, typeOf, childTypeOf, statusOfLabel, modeOf } = __req('schema');
@@ -1397,6 +1629,17 @@ function openDetail(node, ctx) {
         }))
       : null,
 
+    h('div', { class: 'prog-actions' },
+      h('button', { class: 'btn primary sm', type: 'button',
+        onclick: async () => {
+          if (fresh.progress_mode === 'target') { closeSheet(); ctx.openAmountPad(fresh); return; }
+          const result = await store.logProgress(fresh.id, { amount: 10 });
+          if (!result) { toast('مفيش حاجة تتسجّل'); return; }
+          openDetail(store.get(fresh.id) || fresh, ctx);
+          toast(result.kind === 'step' ? `خلصت: ${result.title}` : `بقيت ${result.value}%`);
+        } },
+      fresh.progress_mode === 'target' ? '+ مبلغ' : fresh.progress_mode === 'children' ? '+ خطوة' : '+ 10%')),
+
     h('div', { class: 'dates' },
       h('div', {}, h('span', { text: 'البداية' }),
         h('b', { text: fresh.start_at ? formatDate(fresh.start_at) : '—' })),
@@ -1444,7 +1687,7 @@ function openDetail(node, ctx) {
 return { openDetail };
 });
 __def('editor', function(){
-const { h, clear, todayInput, hexAlpha } = __req('util');
+const { h, clear, append, todayInput, hexAlpha } = __req('util');
 const { CATEGORIES, TYPES, MODES, PRIORITIES, typeOf, categoryOf, childTypeOf } = __req('schema');
 const { newNode, progressOf, defaultModeFor, shortTitle } = __req('model');
 const { openSheet, closeSheet } = __req('sheet');
@@ -1525,7 +1768,7 @@ function openEditor(options, ctx) {
     const parentOptions = store.list().filter((n) => n.id !== base.id
       && ['year', 'month', 'week', 'day'].includes(n.type));
 
-    body.append(
+    append(body, [
       h('div', { class: 'sheet-head' },
         h('span', { class: 'chip cat', text: isEdit ? 'تعديل' : 'جديد' }),
         h('span', { class: 'chip s-idle', text: typeOf(draft.type).name })),
@@ -1623,7 +1866,7 @@ function openEditor(options, ctx) {
 
       h('div', { class: 'btn-row' },
         h('button', { class: 'btn primary', type: 'button', onclick: save }, isEdit ? 'احفظ' : 'أضف'),
-        h('button', { class: 'btn ghost', type: 'button', onclick: () => closeSheet() }, 'إلغاء')));
+        h('button', { class: 'btn ghost', type: 'button', onclick: () => closeSheet() }, 'إلغاء'))]);
   }
 
   async function save() {
@@ -1922,68 +2165,121 @@ return { render };
 __def('goals', function(){
 const { h, clear, formatDate, hexAlpha } = __req('util');
 const { categoryOf, typeOf, childTypeOf } = __req('schema');
-const { progressOf, statusFor } = __req('model');
-// views/goals.js — شجرة الأهداف: سنة ← شهر ← أسبوع ← يوم ← مهمة، مجمّعة بالتصنيف.
+const { progressOf, shortTitle, nextStepTitle } = __req('model');
+const { toastAction } = __req('toast');
+// views/goals.js — الأهداف ككروت مجمّعة بالتصنيف، مع تسجيل تقدّم بضغطة.
 
 
 
 
 
-const STATUS_CLASS = { idle: 's-idle', active: 's-active', done: 's-done', paused: 's-paused' };
 
-function yearOf(node) {
-  const raw = node.due_at || node.start_at || node.created_at;
-  const d = new Date(raw);
-  return Number.isNaN(d.getTime()) ? null : d.getFullYear();
+const GOAL_TYPES = ['year', 'month', 'week', 'day'];
+
+/** شكل الزرار السريع على حسب طريقة قياس الهدف. */
+function quickLabel(node) {
+  if (node.progress_mode === 'target') return '+ مبلغ';
+  if (node.progress_mode === 'children') return '+ خطوة';
+  return '+ 10%';
 }
 
-function nodeEl(node, ctx, depth) {
+/** ضغطة واحدة: بتسجّل تقدّم وبتدّي «تراجع». */
+async function quickLog(node, ctx) {
+  const { store } = ctx;
+  if (node.progress_mode === 'target') {
+    ctx.openAmountPad(node);
+    return;
+  }
+  const result = await store.logProgress(node.id, { amount: 10 });
+  if (!result) {
+    ctx.toast(node.progress_mode === 'children' ? 'مفيش خطوة جاية' : 'النسبة كاملة');
+    return;
+  }
+  const message = result.kind === 'step' ? `خلصت: ${result.title}` : `بقيت ${result.value}%`;
+  toastAction(message, 'تراجع', async () => { await result.undo(); });
+}
+
+function ring(pct, color, size) {
+  const r = (size - 9) / 2;
+  const c = 2 * Math.PI * r;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('width', size); svg.setAttribute('height', size);
+  svg.innerHTML = `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="#E9F1F1" stroke-width="8" fill="none"/>`
+    + `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="${color}" stroke-width="8" fill="none"`
+    + ` stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - pct / 100)).toFixed(1)}"/>`;
+  const wrap = h('div', { class: 'ring' }, svg, h('b', { text: `${pct}%` }));
+  wrap.style.width = `${size}px`; wrap.style.height = `${size}px`;
+  return wrap;
+}
+
+function kidRow(kid, ctx, map, depth) {
+  const pct = progressOf(kid, map);
+  const done = pct >= 100;
+  const row = h('button', { class: 'kid' + (done ? ' done' : ''), type: 'button',
+    style: { paddingRight: `${depth * 14}px` },
+    onclick: () => ctx.openDetail(kid) },
+  h('span', { class: 'kdot', style: { background: done ? '#4FB3AC' : hexAlpha(categoryOf(kid.category).color, 0.5) } }),
+  h('div', { class: 'kt' },
+    h('h4', { text: kid.title || 'بدون عنوان' }),
+    h('p', { text: `${typeOf(kid.type).short}${kid.due_at ? ' · ' + formatDate(kid.due_at, { withYear: false }) : ''}` })),
+  h('span', { class: 'kpct', text: `${pct}%` }));
+  return row;
+}
+
+function card(node, ctx, depth) {
   const { store, state } = ctx;
   const map = store.kids;
   const pct = progressOf(node, map);
+  const cat = categoryOf(node.category);
   const kids = store.childrenOf(node.id).filter((k) => k.type !== 'note');
   const open = state.expanded.has(node.id);
-  const cat = categoryOf(node.category);
-  const type = typeOf(node.type);
-  const due = node.due_at ? formatDate(node.due_at, { withYear: false }) : '';
+  const step = nextStepTitle(node, store);
 
-  const caret = h('button', {
-    class: 'caret' + (open ? ' open' : ''),
-    type: 'button',
-    'aria-label': open ? 'اقفل' : 'افتح',
-    onclick: (event) => {
-      event.stopPropagation();
-      if (!kids.length) return;
-      if (open) state.expanded.delete(node.id); else state.expanded.add(node.id);
-      ctx.rerender();
-    },
-  });
-  caret.innerHTML = kids.length ? '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' : '';
+  const top = h('div', { class: 'card-top' },
+    ring(pct, cat.color, depth ? 62 : 76),
+    h('div', { class: 'card-txt' },
+      h('h3', { text: node.title || 'بدون عنوان', onclick: () => ctx.openDetail(node) }),
+      step ? h('div', { class: 'next' }, h('span', { text: 'الخطوة الجاية: ' }), h('em', { text: shortTitle(step) })) : null,
+      h('div', { class: 'card-meta' },
+        kids.length ? h('span', { text: `${kids.length} تحتها` }) : null,
+        node.due_at ? h('span', { text: formatDate(node.due_at, { withYear: false }) }) : null,
+        node.progress_mode === 'target' && node.target_value
+          ? h('span', { text: `${Math.round(node.reached_value)} من ${Math.round(node.target_value)}` })
+          : null)));
 
-  const main = h('button', { class: 'tt', type: 'button', onclick: () => ctx.openDetail(node) },
-    h('h3', { text: node.title || 'بدون عنوان' }),
-    h('div', { class: 'sub' },
-      h('span', { class: 'kbadge', text: type.short }),
-      due ? h('span', { text: due }) : null,
-      kids.length ? h('span', { text: `${kids.length} تحتها` }) : null));
+  const quick = h('button', { class: 'quick', type: 'button',
+    style: { background: hexAlpha(cat.color, 0.14), color: cat.color },
+    onclick: async (event) => { event.stopPropagation(); await quickLog(node, ctx); } },
+  quickLabel(node));
 
-  const wrap = h('div', { class: 'tnode' },
-    h('div', { class: 'tnode-row' }, caret, main,
-      h('span', { class: 'pct', text: `${pct}%` })),
-    h('div', { class: 'tnode-bar' },
-      h('div', { class: 'bar' },
-        h('i', { style: { width: `${pct}%`, background: cat.color } }))));
+  const wrap = h('div', { class: 'gcard' + (open ? ' open' : ''), style: { '--c': cat.color } },
+    top, quick);
 
-  if (kids.length && open) {
-    const box = h('div', { class: 'tnode-kids' });
-    for (const kid of kids) box.append(nodeEl(kid, ctx, depth + 1));
-    const nextType = childTypeOf(node.type);
-    if (nextType) {
-      box.append(h('button', { class: 'mini-btn', type: 'button',
-        onclick: () => ctx.openEditor({ type: nextType, parent_id: node.id, mode: 'create' }) },
-      `+ ${typeOf(nextType).name}`));
+  if (kids.length) {
+    const head = h('button', { class: 'gmore', type: 'button',
+      onclick: () => {
+        if (open) state.expanded.delete(node.id); else state.expanded.add(node.id);
+        ctx.rerender();
+      } },
+    h('span', { text: open ? 'اقفل' : `افتح ${kids.length}` }),
+    h('i', { text: open ? '▲' : '▼' }));
+    wrap.append(head);
+
+    if (open) {
+      const box = h('div', { class: 'gkids' });
+      for (const kid of kids) {
+        box.append(kidRow(kid, ctx, map, 0));
+        const sub = store.childrenOf(kid.id).filter((k) => k.type !== 'note');
+        if (sub.length) for (const s2 of sub) box.append(kidRow(s2, ctx, map, 1));
+      }
+      const nextType = childTypeOf(node.type);
+      if (nextType) {
+        box.append(h('button', { class: 'mini-btn', type: 'button',
+          onclick: () => ctx.openEditor({ type: nextType, parent_id: node.id, mode: 'create' }) },
+        `+ ${typeOf(nextType).name}`));
+      }
+      wrap.append(box);
     }
-    wrap.append(box);
   }
   return wrap;
 }
@@ -1992,35 +2288,23 @@ function render(root, ctx) {
   const { store, state } = ctx;
   clear(root);
 
-  const years = new Set([new Date().getFullYear()]);
-  for (const node of store.list()) {
-    const y = yearOf(node);
-    if (y) years.add(y);
-  }
-  const yearList = [...years].sort((a, b) => a - b);
-  if (!yearList.includes(state.year)) state.year = yearList[yearList.length - 1];
+  const nodes = store.list();
+  const goals = nodes.filter((n) => GOAL_TYPES.includes(n.type) && !n.parent_id && !n.archived_at
+    && progressOf(n, store.kids) < 100);
+  const doneCount = nodes.filter((n) => n.type !== 'note' && progressOf(n, store.kids) >= 100 && !n.archived_at).length;
+  const avg = goals.length
+    ? Math.round(goals.reduce((a, g) => a + progressOf(g, store.kids), 0) / goals.length)
+    : 0;
 
-  const yearBar = h('div', { class: 'yearbar' },
-    h('div', { class: 'year' },
-      h('button', { type: 'button', 'aria-label': 'السنة السابقة', onclick: () => {
-        state.year -= 1; ctx.rerender();
-      } }, '‹'),
-      h('span', { text: String(state.year) }),
-      h('button', { type: 'button', 'aria-label': 'السنة القادمة', onclick: () => {
-        state.year += 1; ctx.rerender();
-      } }, '›')),
-    h('button', { class: 'add-btn', type: 'button',
-      onclick: () => ctx.openEditor({ type: 'year', mode: 'create' }) },
-    h('b', { text: '+' }), ' هدف سنوي'));
-  root.append(yearBar);
+  root.append(h('div', { class: 'gsum' },
+    h('div', {},
+      h('b', { text: `${goals.length} أهداف شغالة` }),
+      h('p', { text: `${doneCount} خلصوا · متوسط الإنجاز ${avg}%` })),
+    h('button', { class: 'done-link', type: 'button', onclick: () => ctx.go('done') }, 'خلصت ›')));
 
-  const roots = store.roots()
-    .filter((n) => n.type !== 'note' && n.type !== 'dream')
-    .filter((n) => { const y = yearOf(n); return y == null || y === state.year; });
-
-  if (!roots.length) {
+  if (!goals.length) {
     root.append(h('div', { class: 'empty' },
-      h('h3', { text: `مفيش أهداف في ${state.year}` }),
+      h('h3', { text: 'مفيش أهداف لسه' }),
       h('p', { text: 'ابدأ بهدف سنوي، وتحته الشهري والأسبوعي والمهام.' }),
       h('div', { class: 'btn-row' },
         h('button', { class: 'btn primary sm', type: 'button',
@@ -2028,41 +2312,24 @@ function render(root, ctx) {
     return;
   }
 
-  const byCategory = new Map();
-  for (const node of roots) {
-    const key = node.category;
-    if (!byCategory.has(key)) byCategory.set(key, []);
-    byCategory.get(key).push(node);
+  const byCat = new Map();
+  for (const node of goals) {
+    if (!byCat.has(node.category)) byCat.set(node.category, []);
+    byCat.get(node.category).push(node);
   }
 
-  for (const [catId, list] of byCategory) {
+  for (const [catId, list] of byCat) {
     const cat = categoryOf(catId);
-    const group = h('section', { class: 'group' },
-      h('div', { class: 'group-h' },
-        h('span', { class: 'dot', style: { background: cat.color } }),
-        h('h2', { text: cat.name }),
-        h('span', { class: 'n', text: String(list.length) }),
-        h('span', { class: 'rule' })));
-    for (const node of list) group.append(nodeEl(node, ctx, 0));
-    root.append(group);
-  }
-
-  const loose = store.list().filter((n) => n.type === 'task' && !n.parent_id);
-  if (loose.length) {
-    const group = h('section', { class: 'group' },
-      h('div', { class: 'group-h' },
-        h('span', { class: 'dot', style: { background: '#9BA9AE' } }),
-        h('h2', { text: 'مهام بدون هدف' }),
-        h('span', { class: 'n', text: String(loose.length) }),
-        h('span', { class: 'rule' })));
-    for (const node of loose) group.append(nodeEl(node, ctx, 0));
-    root.append(group);
+    root.append(h('div', { class: 'grp' },
+      h('i', { style: { background: cat.color } }),
+      h('h2', { text: cat.name }),
+      h('s', {}),
+      h('b', { text: String(list.length) })));
+    for (const node of list) root.append(card(node, ctx, 0));
   }
 }
 
-
-
-return { render, STATUS_CLASS, hexAlpha };
+return { quickLog, quickLabel, render };
 });
 __def('notes', function(){
 const { h, clear, formatDate } = __req('util');
@@ -2105,7 +2372,9 @@ const { h, clear, formatDate } = __req('util');
 const { progressOf, todayKey, addDays } = __req('model');
 const { openSheet, closeSheet } = __req('sheet');
 const { toast } = __req('toast');
+const { dbClear, NODES } = __req('db');
 // views/review.js — ملخص + النسخ الاحتياطي (تصدير/استيراد/مسح).
+
 
 
 
@@ -2124,7 +2393,7 @@ async function exportJson(ctx) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `magara-${todayKey()}.json`;
+  a.download = `masar-${todayKey()}.json`;
   document.body.append(a);
   a.click();
   a.remove();
@@ -2168,10 +2437,10 @@ function clearSheet(ctx) {
     h('p', { class: 'sheet-desc', text: 'ده بيمسح الأهداف والمهام والملاحظات من الجهاز. نزّل نسخة الأول لو محتاجها.' }),
     h('div', { class: 'btn-row' },
       h('button', { class: 'btn danger', type: 'button', onclick: async () => {
-        const { dbClear, NODES } = await import('../data/db.js');
         await dbClear(NODES);
         await ctx.store.load();
         closeSheet();
+        ctx.go('home');
         toast('اتمسحت كل البيانات');
       } }, 'امسح'),
       h('button', { class: 'btn ghost', type: 'button', onclick: () => closeSheet() }, 'إلغاء')));
@@ -2217,6 +2486,69 @@ function render(root, ctx) {
 
 return { render };
 });
+__def('done', function(){
+const { h, clear, formatDate } = __req('util');
+const { categoryOf, typeOf } = __req('schema');
+const { progressOf } = __req('model');
+const { toast } = __req('toast');
+// views/done.js — «خلصت»: كل حاجة خلصت بتاريخها، وتقدر ترجّعها.
+
+
+
+
+
+
+const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+function monthLabel(value) {
+  const d = new Date(value || Date.now());
+  if (Number.isNaN(d.getTime())) return 'بدون تاريخ';
+  return `${AR_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+function render(root, ctx) {
+  const { store } = ctx;
+  clear(root);
+
+  const done = store.doneList();
+  const thisMonth = done.filter((n) => monthLabel(n.completed_at || n.updated_at) === monthLabel(Date.now())).length;
+
+  root.append(h('div', { class: 'dsum' },
+    h('div', {}, h('b', { text: String(done.length) }), h('p', { text: 'حاجة خلصت السنة دي' })),
+    h('div', {}, h('b', { text: String(thisMonth) }), h('p', { text: 'الشهر ده' }))));
+
+  if (!done.length) {
+    root.append(h('div', { class: 'empty' },
+      h('h3', { text: 'لسه مفيش حاجة خلصت' }),
+      h('p', { text: 'أي هدف أو مهمة توصل 100% هتيجي هنا بتاريخها.' })));
+    return;
+  }
+
+  let currentMonth = null;
+  for (const node of done) {
+    const label = monthLabel(node.completed_at || node.updated_at);
+    if (label !== currentMonth) {
+      currentMonth = label;
+      root.append(h('div', { class: 'monthlbl', text: label }));
+    }
+    const cat = categoryOf(node.category);
+    const row = h('div', { class: 'done-row' },
+      h('span', { class: 'ck', text: '✓' }),
+      h('div', { class: 'dt' },
+        h('h4', { text: node.title || 'بدون عنوان', onclick: () => ctx.openDetail(node) }),
+        h('p', { text: `${typeOf(node.type).short} · ${categoryOf(node.category).name} · خلص في ${formatDate(node.completed_at || node.updated_at)}` })),
+      h('button', { class: 'restore', type: 'button',
+        onclick: async () => {
+          await store.restore(node.id);
+          toast('رجعت تاني');
+        } }, 'رجّعها'));
+    row.style.setProperty('--c', cat.color);
+    root.append(row);
+  }
+}
+
+return { render };
+});
 __def('app', function(){
 const { $, h, clear, greeting, formatLongDate } = __req('util');
 const { store } = __req('store');
@@ -2224,12 +2556,16 @@ const { initSheet, closeSheet, isSheetOpen } = __req('sheet');
 const { toast } = __req('toast');
 const { openDetail } = __req('detail');
 const { openEditor } = __req('editor');
+const { openAmountPad } = __req('amount');
 const homeView = __req('home');
 const goalsView = __req('goals');
 const tasksView = __req('tasks');
 const notesView = __req('notes');
 const reviewView = __req('review');
+const doneView = __req('done');
 // app.js — نقطة البداية: تحميل البيانات، التابات، الهيدر، والتوجيه.
+
+
 
 
 
@@ -2258,6 +2594,7 @@ const TABS = [
   { id: 'tasks', name: 'مهامي', view: tasksView },
   { id: 'notes', name: 'ملاحظاتي', view: notesView },
   { id: 'review', name: 'المراجعة', view: reviewView },
+  { id: 'done', name: 'خلصت', view: doneView, hidden: true },
 ];
 
 const state = {
@@ -2275,6 +2612,7 @@ const ctx = {
   toast,
   openDetail: (node) => openDetail(node, ctx),
   openEditor: (options) => openEditor(options, ctx),
+  openAmountPad: (node) => openAmountPad(node, ctx),
 };
 
 const svg = (path, cls = '') =>
@@ -2314,17 +2652,22 @@ function renderHeader() {
     tasks: ['مهامي', 'كل المهام اللي عليك، بالتاريخ والحالة'],
     notes: ['ملاحظاتي', 'أي حاجة عايز تفتكرها'],
     review: ['المراجعة', 'نظرة سريعة على اللي حصل واللي جاي'],
+    done: ['خلصت', 'كل حاجة خلّصتها بتاريخها — تقدر ترجّعها'],
   };
-  const [title, sub] = titles[state.tab] || ['مجرة', ''];
-  el.append(h('div', {},
-    h('h1', { text: title }),
-    h('div', { class: 'hdr-sub', text: sub })));
+  const [title, sub] = titles[state.tab] || ['مسار', ''];
+  el.append(h('div', { class: 'hdr-row' },
+    state.tab === 'done'
+      ? h('button', { class: 'icon-btn back', type: 'button', 'aria-label': 'رجوع', onclick: () => go('goals') }, '›')
+      : null,
+    h('div', {},
+      h('h1', { text: title }),
+      h('div', { class: 'hdr-sub', text: sub }))));
 }
 
 function renderNav() {
   const nav = $('#nav');
   clear(nav);
-  for (const tab of TABS) {
+  for (const tab of TABS.filter((t) => !t.hidden)) {
     const btn = h('button', { type: 'button', class: state.tab === tab.id ? 'on' : '',
       onclick: () => go(tab.id), 'aria-current': state.tab === tab.id ? 'page' : null });
     btn.innerHTML = svg(ICONS[tab.id]);
@@ -2347,7 +2690,7 @@ function render() {
   renderView();
   renderNav();
   const fab = $('#fab');
-  fab.hidden = state.tab === 'review' || state.tab === 'home';
+  fab.hidden = state.tab === 'review' || state.tab === 'home' || state.tab === 'done';
 }
 
 function onFab() {

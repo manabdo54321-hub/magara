@@ -2,7 +2,7 @@
 // أي نسخة جديدة: زوّد الرقم في CACHE وحدّث SHELL. الملفات القديمة بتتمسح في activate،
 // وبيانات المستخدم في IndexedDB مش بتتأثر بالكاش خالص.
 
-const CACHE = 'magara-v1';
+const CACHE = 'magara-v12';
 
 const SHELL = [
   './',
